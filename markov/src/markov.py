@@ -667,7 +667,7 @@ def generate(seed: int, abc_text: str):
         title=f"{N_BARS} bars in {METER}"
     )
 
-def _read_abc(path: str):
+def read_abc(path: str):
     abc_text = ""
 
     for f in glob.glob(os.path.join(path, "**", "*.abc"), recursive=True):
@@ -687,7 +687,7 @@ if __name__ == "__main__":
       python markov.py ./in.abc --seed 114514 -o out.abc
             """,
     )
-    parser.add_argument("-d", "--abc-dir", default="../data/abc/",
+    parser.add_argument("-d", "--abc-dir", default="../../data/abc/",
                         help="Directory containing abc files (.abc)")
     parser.add_argument("-o", "--output", default="./output/out.abc",
                         help="Output file path")
@@ -705,7 +705,7 @@ if __name__ == "__main__":
     out_path.parent.mkdir(parents=True, exist_ok=True)
     # args.output = str(out_path)
 
-    abc_out = generate(seed=args.seed, abc_text=_read_abc(args.abc_dir))
+    abc_out = generate(seed=args.seed, abc_text=read_abc(args.abc_dir))
 
     with open(args.output, "w") as f:
         f.write(abc_out)
